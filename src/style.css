@@ -256,3 +256,10 @@ progress::-webkit-progress-value { background: var(--accent); }
 }
 
 .panel .regen { width: 100%; margin-top: 4px; }
+
+/* Confirm dialog: same paper, ink rule and buttons as the rest of the site. */
+.confirm { border: 0; border-top: 4px solid var(--ink); border-radius: 0; padding: 28px 32px 32px; max-width: 420px; width: calc(100% - 48px); background: var(--paper); color: var(--ink); }
+.confirm::backdrop { background: rgb(0 0 0 / 0.35); }
+.confirm h2 { font: 500 34px/1.1 var(--serif); margin: 0 0 10px; }
+.confirm p { margin: 0 0 24px; color: var(--soft); }
+.confirm .actions { display: flex; gap: 12px; }

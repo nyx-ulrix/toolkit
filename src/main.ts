@@ -73,13 +73,26 @@ app.append(
       h('p', {}, 'Files are processed in your browser and never leave your device. Open-source engines: ffmpeg.wasm, pdf.js, Tesseract, onnxruntime-web and others.'),
       h('a', { href: 'https://liewjiaen.com' }, 'More at liewjiaen.com'))),
 );
+// Leaving with files on the page asks first, in the site's own style. A native <dialog>: Esc cancels, Enter leaves.
+const leave = h('dialog', { class: 'confirm', 'aria-labelledby': 'leave-t' },
+  h('form', { method: 'dialog' },
+    h('h2', { id: 'leave-t' }, 'Leave this tool?'),
+    h('p', {}, 'The files on this page will be cleared.'),
+    h('div', { class: 'actions' },
+      h('button', { class: 'btn primary', value: 'leave', autofocus: true }, 'Leave'),
+      h('button', { class: 'btn', value: 'stay' }, 'Stay'))));
+leave.addEventListener('close', () => leave.returnValue === 'leave' && (location.hash = '#/'));
+app.append(leave);
+
 // Esc on a tool page goes back to the tool list, like the "All tools" link. Tools that use Esc themselves
 // (the cutout editor's compare view) handle it on `document` first and call preventDefault.
 addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || e.defaultPrevented || onHome) return;
+  if (e.key !== 'Escape' || e.defaultPrevented || onHome || leave.open) return;
   if ((e.target as HTMLElement).closest?.('textarea, select, input:not([type=range]):not([type=checkbox]):not([type=color])')) return;
-  if (document.querySelector('.queue .row, .bg-thumb') && !confirm('Leave this tool? The files on this page will be cleared.')) return;
-  location.hash = '#/';
+  if (!document.querySelector('.queue .row, .bg-thumb')) return void (location.hash = '#/');
+  e.preventDefault(); // otherwise this same Esc press counts as the dialog's close request and shuts it at once
+  leave.returnValue = '';
+  leave.showModal();
 });
 addEventListener('hashchange', route);
 route();

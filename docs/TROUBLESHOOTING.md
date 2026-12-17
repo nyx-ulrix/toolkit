@@ -34,7 +34,7 @@ There is no reliable browser-side reader for them. Save .doc as .docx in Word or
 | The traced SVG is huge or blobby | Photos have too many colours for tracing | Use fewer colours, or keep photos as raster |
 | Font converter fails on an OTF | Unusual CFF font | Convert it to TTF with another tool first, then to WOFF2 here |
 | "This browser can't read that image format" | HEIC, TIFF or RAW in a browser that can't decode them | Export to JPG or PNG first |
-| Esc asks "Leave this tool?" | Files are queued on the page | Cancel to stay; OK to clear them and go back to the tool list |
+| Esc asks "Leave this tool?" | Files are queued on the page | Stay (or Esc) keeps them; Leave (or Enter) clears them and goes back to the tool list |
 
 ## For developers
 
