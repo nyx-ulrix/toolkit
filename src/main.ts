@@ -73,5 +73,13 @@ app.append(
       h('p', {}, 'Files are processed in your browser and never leave your device. Open-source engines: ffmpeg.wasm, pdf.js, Tesseract, onnxruntime-web and others.'),
       h('a', { href: 'https://liewjiaen.com' }, 'More at liewjiaen.com'))),
 );
+// Esc on a tool page goes back to the tool list, like the "All tools" link. Tools that use Esc themselves
+// (the cutout editor's compare view) handle it on `document` first and call preventDefault.
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented || onHome) return;
+  if ((e.target as HTMLElement).closest?.('textarea, select, input:not([type=range]):not([type=checkbox]):not([type=color])')) return;
+  if (document.querySelector('.queue .row, .bg-thumb') && !confirm('Leave this tool? The files on this page will be cleared.')) return;
+  location.hash = '#/';
+});
 addEventListener('hashchange', route);
 route();

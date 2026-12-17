@@ -134,7 +134,8 @@ export function mountTool(root: HTMLElement, tool: Tool) {
   const allOuts: Out[] = [];
   const outsOf = new Map<File, Out[]>();
   const dropOuts = (list: Out[]) => {
-    for (const o of list) allOuts.splice(allOuts.indexOf(o), 1);
+    // A result closed on its own is already gone; indexOf -1 would splice off the last result instead.
+    for (const o of list) if (allOuts.includes(o)) allOuts.splice(allOuts.indexOf(o), 1);
     zipBtn.hidden = allOuts.length < 2;
   };
 

@@ -688,6 +688,10 @@ export function mountBgEditor(root: HTMLElement, tool: Tool) {
       moveRing();
     }
   }, { signal: pageSignal() });
+  // Esc leaves compare view first; on `document` so it runs before the page-level "Esc goes back" on window.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && compare) (e.preventDefault(), setCompare(false));
+  }, { signal: pageSignal() });
 
   // ---- output ----
   async function build(it: Item) {
